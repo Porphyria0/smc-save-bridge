@@ -2,9 +2,15 @@
 
 换手机、换电脑，把自己的账号备份转换后带过去。这次把网页版、离线版和源码都整理在这里。
 
+本项目由 ChatGPT 通过 Vibe Coding 制作。
+
 ## 一、工具入口
 
-[在线转换器](https://smc-save-bridge.prophyrin.chatgpt.site/)
+[在线转换器（扣子）](https://kt8dcpfvjk.coze.site/)
+
+[离线HTML直接下载](https://kt8dcpfvjk.coze.site/smc-save-bridge-offline.html)
+
+[原站备用入口](https://smc-save-bridge.prophyrin.chatgpt.site/)
 
 [备用网页版（GitHub Pages）](https://porphyria0.github.io/smc-save-bridge/)
 
