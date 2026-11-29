@@ -1,0 +1,4 @@
+node_modules/
+*.log
+dist/app.js
+dist/smc-save-bridge-offline.html

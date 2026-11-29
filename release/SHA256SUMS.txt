@@ -1,0 +1,2 @@
+bfcbb8f9691c6a023214c20dc6a729bd909d4e55f311dd181936bf8cf381210b  SMC-Save-Bridge-v1.2.0-offline.html
+ed6b884ce014ea734420874557224c2aa8638ae72722e71ea96d3aa2daccdd71  SMC-Save-Bridge-v1.2.0-offline.zip

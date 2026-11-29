@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="在本机浏览器转换 SMC Crows 的 PC、安卓和 iOS 账号备份。">
+<title>SMC 存档中转站 · 卟啉君工具箱</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><span class="logo">S</span><span><span data-i18n="brand">卟啉君</span><span class="brand-sub" data-i18n="brandSub">工具箱 / SMC</span></span></a>
+  <div class="header-tools"><nav><a class="nav-link" href="#guides" data-i18n="navGuides">导入教程</a><a class="nav-link" href="#privacy" data-i18n="navPrivacy">隐私声明</a></nav><label class="language"><span data-i18n="language">语言</span><select id="locale" data-i18n-aria="language"></select></label></div>
+</header>
+<main>
+<section class="hero"><div class="eyebrow">SMC CROWS · SAVE BRIDGE</div><h1><span class="hero-plain" data-i18n="hero1">换个设备，</span><br><span class="hero-plain" data-i18n="hero2">继续你的</span><span data-i18n="hero3">机甲之旅。</span></h1><p data-i18n="heroText">把 PC、安卓和 iOS 的账号备份接起来。选择文件，转换格式，再带回你的游戏。</p><div class="local-badge"><span aria-hidden="true">◈</span><span data-i18n="localBadge">文件只在当前浏览器处理，不上传</span></div></section>
+<section class="workspace" aria-label="存档转换器">
+<div class="source panel"><div class="section-top"><h2 data-i18n="sourceTitle">选择你的备份</h2><div class="source-actions"><button class="text-button" id="demo" data-i18n="demo">试用示例</button><button class="text-button" id="clear" data-i18n="clear">清空</button></div></div>
+<p class="privacy-inline"><span data-i18n="localNotice">本地读取、本地转换。文件和账号凭据不会上传到服务器。</span> <a href="#privacy" data-i18n="viewStatement">查看声明</a></p>
+<label class="drop" id="drop"><input id="file" type="file" accept=".json,.zip,application/json,application/zip"><span class="upload-icon" aria-hidden="true">＋</span><strong data-i18n="chooseDrop">选择文件，或拖到这里</strong><span data-i18n="acceptedFiles">账号 JSON / Nightfall 备份 ZIP · 最大 8 MB</span><span class="file-button" data-i18n="chooseFile">选择备份文件</span></label>
+<details class="paste"><summary data-i18n="pasteSummary">我想粘贴 JSON 内容</summary><label for="json" data-i18n="jsonLabel">账号 JSON</label><textarea id="json" rows="5" maxlength="65536" spellcheck="false" autocomplete="off" data-i18n-placeholder="jsonPlaceholder" placeholder="在这里粘贴账号备份 JSON"></textarea><button id="read-json" class="secondary" data-i18n="readContent">读取内容</button></details>
+<div id="identity" class="identity" hidden><div class="identity-head"><span id="kind"></span></div><label id="pick-label" for="account" data-i18n="chooseSnapshot" hidden>选择要转换的快照</label><select id="account" hidden></select><strong id="username"></strong><div class="fingerprint"><span data-i18n="identityLabel">身份指纹</span> <code id="fingerprint"></code></div><p id="source-note"></p></div>
+<p id="status" role="status" aria-live="polite">还没有选择文件</p>
+</div>
+<div class="target panel"><div class="section-top"><h2 data-i18n="targetTitle">带到哪个设备？</h2><span class="tag" data-i18n="sameAccount">同一账号</span></div>
+<div class="platforms" role="group" data-i18n-aria="targetTitle"><button data-target="android" aria-pressed="true" class="platform active"><span class="platform-icon">A</span><strong data-i18n="android">安卓</strong><span>Android</span></button><button data-target="ios" aria-pressed="false" class="platform"><span class="platform-icon">i</span><strong data-i18n="ios">iPhone / iPad</strong><span>iOS / iPadOS</span></button><button data-target="pc" aria-pressed="false" class="platform"><span class="platform-icon">⊞</span><strong data-i18n="pc">Windows PC</strong><span>Nightfall</span></button></div>
+<div class="output-info"><span data-i18n="outputLabel">生成文件</span><strong id="output-name">smc_login.json</strong><p id="output-note"></p><label id="nightfall-option" hidden><input type="checkbox" id="nightfall"> <span data-i18n="nativeOption">Nightfall 原生 ZIP（取消勾选导出通用 JSON）</span></label></div>
+<button id="convert" class="primary" data-i18n="convert" disabled>本地转换并下载</button><p class="download-note" data-i18n="downloadLocal">结果由本机浏览器生成，不经过服务器。下载后按下方教程导入。</p><div id="result" class="result" hidden></div>
+</div></section>
+<section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy-intro"><div class="eyebrow">LOCAL FIRST</div><h2 id="privacy-title" data-i18n="privacyHeading">账号留在你手里。</h2><p data-i18n="privacyLead">本工具不收集、上传或在服务器保存你的游戏账号凭据和存档内容。</p><a class="offline-download" id="offline-download" href="./smc-save-bridge-offline.html" download="SMC-Save-Bridge-offline.html" data-i18n="offlineDownload">下载离线版</a><span class="offline-note" data-i18n="offlineNote">保存后用浏览器打开，断网也能转换。</span></div>
+  <div class="privacy-body"><h3 data-i18n="privacyTitle">隐私声明</h3><p data-i18n="privacyData"></p><p data-i18n="privacyRetention"></p><p data-i18n="privacyPreference"></p><details><summary data-i18n="networkSummary">联网范围与自行验证</summary><p data-i18n="networkText"></p><p data-i18n="verifyText"></p></details></div>
+</section>
+<section class="guide-section" id="guides"><div class="guide-heading"><div><div class="eyebrow" data-i18n="nextEyebrow">下一步</div><h2 data-i18n="guideTitle">下载完成，接着这样做</h2></div><span id="guide-platform" class="tag"></span></div><div id="guide" class="guide-grid"></div></section>
+<section class="extras"><article><div class="eyebrow">STEAM</div><h3 data-i18n="steamHeading"></h3><p data-i18n="steamText"></p><a href="https://smc.horsecock.art/start" target="_blank" rel="noopener noreferrer" data-i18n="steamLink"></a></article><article><div class="eyebrow">ABOUT YOUR SAVE</div><h3 data-i18n="aboutHeading"></h3><p data-i18n="aboutText"></p><details><summary data-i18n="formatSummary"></summary><p data-i18n="formatText"></p></details></article></section>
+</main>
+<footer><span data-i18n="footerName">卟啉君工具箱 · SMC 存档中转站</span><button class="text-button" id="community-open" data-i18n="communityOpen">关注卟啉君 / 加入频道</button><span data-i18n="footerCompatibility"></span></footer>
+<dialog id="community-dialog" class="community-dialog" aria-labelledby="promo-title">
+  <button id="promo-close" class="promo-close" data-i18n-aria="close" aria-label="关闭">×</button>
+  <div class="eyebrow">PORPHYRIN'S TOOLBOX</div><h2 id="promo-title" data-i18n="promoTitle">和卟啉君一起玩</h2><p data-i18n="promoText"></p>
+  <div class="promo-links"><a class="promo-bili" href="https://space.bilibili.com/226055035" target="_blank" rel="noopener noreferrer" data-i18n="bilibili">关注 B 站卟啉君</a><a class="promo-channel" href="https://pd.qq.com/s/e3dvw5jey0" target="_blank" rel="noopener noreferrer" data-i18n="channel">加入粉丝频道</a></div>
+  <div class="promo-bottom"><label><input id="hide-community" type="checkbox"> <span data-i18n="dontShow">不再显示此提示</span></label><button class="primary" id="promo-continue" data-i18n="continueConvert">继续转换</button></div>
+</dialog>
+<noscript>需要启用 JavaScript / JavaScript is required.</noscript>
+</body></html>
