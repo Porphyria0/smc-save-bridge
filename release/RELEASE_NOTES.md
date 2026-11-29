@@ -1,5 +1,9 @@
 # v1.2.0
 
+**This project was created with ChatGPT through Vibe Coding.**
+
+**本项目由 ChatGPT 通过 Vibe Coding 制作。**
+
 - Five languages: 简体中文、繁體中文、English、日本語、한국어.
 - Browser language detection and a manual language selector.
 - Translated platform guides, privacy notice, status messages and errors.
