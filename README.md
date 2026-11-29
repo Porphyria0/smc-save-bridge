@@ -2,7 +2,11 @@
 
 Browser-local account backup conversion for Android, iOS and PC Nightfall.
 
-[Open the converter](https://smc-save-bridge.prophyrin.chatgpt.site/) · [卟啉君 on Bilibili](https://space.bilibili.com/226055035) · [Join 卟啉君的修饰基团](https://pd.qq.com/s/e3dvw5jey0)
+**This project was created with ChatGPT through Vibe Coding.**
+
+**本项目由 ChatGPT 通过 Vibe Coding 制作。**
+
+[Open the converter (Coze)](https://kt8dcpfvjk.coze.site/) · [Mirror](https://porphyria0.github.io/smc-save-bridge/) · [Offline HTML](https://kt8dcpfvjk.coze.site/smc-save-bridge-offline.html) · [卟啉君 on Bilibili](https://space.bilibili.com/226055035) · [Join 卟啉君的修饰基团](https://pd.qq.com/s/e3dvw5jey0)
 
 ## Languages
 
